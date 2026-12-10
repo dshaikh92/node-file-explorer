@@ -1,0 +1,6 @@
+{
+  "name": "web-core-client",
+  "projectType": "library",
+  "sourceRoot": "libs/web/core/client/src",
+  "tags": ["scope:web", "type:core"]
+}

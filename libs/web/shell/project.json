@@ -1,0 +1,6 @@
+{
+  "name": "web-shell",
+  "projectType": "library",
+  "sourceRoot": "libs/web/shell/src",
+  "tags": ["scope:web", "type:shell"]
+}

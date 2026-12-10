@@ -1,0 +1,6 @@
+{
+  "name": "api-core-database",
+  "projectType": "library",
+  "sourceRoot": "libs/api/core/database/src",
+  "tags": ["scope:api", "type:core"]
+}

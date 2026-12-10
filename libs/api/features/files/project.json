@@ -1,0 +1,6 @@
+{
+  "name": "api-features-files",
+  "projectType": "library",
+  "sourceRoot": "libs/api/features/files/src",
+  "tags": ["scope:api", "type:feature"]
+}

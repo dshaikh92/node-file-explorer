@@ -1,0 +1,28 @@
+{
+  "name": "web-e2e",
+  "projectType": "application",
+  "sourceRoot": "apps/web-e2e/src",
+  "tags": ["scope:e2e", "type:e2e"],
+  "implicitDependencies": ["web", "api"],
+  "targets": {
+    "e2e": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        {
+          "projects": ["web", "api"],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "command": "node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test --config apps/web-e2e/playwright.config.ts"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/web-e2e/tsconfig.json"
+      }
+    }
+  }
+}

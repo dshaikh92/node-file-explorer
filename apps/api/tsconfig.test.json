@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "../../libs/api/core/http/src/*.test.ts",
+    "../../libs/shared/domain/files/src/*.test.ts"
+  ]
+}

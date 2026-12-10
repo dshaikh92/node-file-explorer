@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "strict": true,
+    "allowJs": false,
+    "paths": {
+      "@file-explorer/shared/domain/files": ["./libs/shared/domain/files/src/index.ts"],
+      "@file-explorer/api/core/database": ["./libs/api/core/database/src/index.ts"],
+      "@file-explorer/api/core/logging": ["./libs/api/core/logging/src/index.ts"],
+      "@file-explorer/api/features/files": ["./libs/api/features/files/src/index.ts"],
+      "@file-explorer/web/core/client": ["./libs/web/core/client/src/index.ts"],
+      "@file-explorer/web/features/explorer": ["./libs/web/features/explorer/src/index.ts"],
+      "@file-explorer/web/features/search": ["./libs/web/features/search/src/index.ts"],
+      "@file-explorer/api/core/http": ["./libs/api/core/http/src/index.ts"],
+      "@file-explorer/api/shell": ["./libs/api/shell/src/index.ts"],
+      "@file-explorer/web/shell": ["./libs/web/shell/src/index.ts"]
+    },
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "api-shell",
+  "projectType": "library",
+  "sourceRoot": "libs/api/shell/src",
+  "tags": ["scope:api", "type:shell"]
+}

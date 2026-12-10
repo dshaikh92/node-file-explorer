@@ -1,0 +1,61 @@
+{
+  "name": "web",
+  "projectType": "application",
+  "sourceRoot": "apps/web/src",
+  "tags": ["scope:web", "type:app"],
+  "implicitDependencies": ["web-core-ui"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{workspaceRoot}/dist/apps/web"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/web",
+        "browser": "apps/web/src/main.ts",
+        "index": "apps/web/src/index.html",
+        "tsConfig": "apps/web/tsconfig.app.json",
+        "styles": ["libs/web/core/ui/src/styles.css"]
+      },
+      "configurations": {
+        "production": {
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "sourceMap": true,
+          "extractLicenses": false
+        }
+      }
+    },
+    "build-debug": {
+      "executor": "@angular/build:application",
+      "outputs": ["{workspaceRoot}/dist/apps/web-debug"],
+      "options": {
+        "outputPath": "dist/apps/web-debug",
+        "browser": "apps/web/src/main.ts",
+        "index": "apps/web/src/index.html",
+        "tsConfig": "apps/web/tsconfig.app.json",
+        "styles": ["libs/web/core/ui/src/styles.css"],
+        "optimization": false,
+        "sourceMap": true,
+        "extractLicenses": false
+      }
+    },
+    "serve": {
+      "executor": "@angular/build:dev-server",
+      "continuous": true,
+      "options": {
+        "buildTarget": "web:build:development",
+        "host": "127.0.0.1",
+        "port": 4200,
+        "proxyConfig": "apps/web/proxy.conf.json"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ngc -p apps/web/tsconfig.app.json --noEmit"
+      }
+    }
+  }
+}

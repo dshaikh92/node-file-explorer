@@ -1,0 +1,6 @@
+{
+  "name": "web-features-explorer",
+  "projectType": "library",
+  "sourceRoot": "libs/web/features/explorer/src",
+  "tags": ["scope:web", "type:feature"]
+}

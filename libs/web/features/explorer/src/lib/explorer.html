@@ -1,0 +1,226 @@
+@if (page(); as folderPage) {
+  @if (folderPage.breadcrumbs.length > 1) {
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        @for (folder of folderPage.breadcrumbs; track folder.id; let last = $last, first = $first) {
+          <li>
+            @if (!first) {
+              <span class="breadcrumb-divider" aria-hidden="true">/</span>
+            }
+            @if (last) {
+              <span class="entry-label" aria-current="page">{{ folder.name }}</span>
+            } @else {
+              <a class="entry-label" [routerLink]="['/folders', first ? 'root' : folder.id]">{{
+                folder.name
+              }}</a>
+            }
+          </li>
+        }
+      </ol>
+    </nav>
+  }
+
+  <div class="folder-heading">
+    <span class="folder-emblem"
+      ><span class="icon icon-folder-open" aria-hidden="true"></span
+    ></span>
+    <h1 class="entry-label">{{ folderPage.folder.name }}</h1>
+  </div>
+}
+
+<div class="workspace-grid">
+  @if (page(); as folderPage) {
+    <section class="panel contents" aria-labelledby="entries-heading">
+      <h2 class="panel-title" id="entries-heading">Contents</h2>
+
+      @let nameFeedback = name() ? nameError() : null;
+      <form class="create-form" (submit)="create($event)">
+        <label
+          >Entry type
+          <select #entryKind name="kind" (change)="changeKind(entryKind.value)">
+            <option value="folder" [selected]="kind() === 'folder'">Folder</option>
+            <option value="file" [selected]="kind() === 'file'">File</option>
+          </select>
+        </label>
+        <label
+          >Name
+          <input
+            #entryName
+            name="name"
+            [value]="name()"
+            (input)="changeName(entryName.value)"
+            [attr.aria-invalid]="nameFeedback ? 'true' : null"
+            [attr.aria-describedby]="nameFeedback ? 'entry-name-error' : null"
+            required
+          />
+        </label>
+        <button class="button button-primary" type="submit" [disabled]="!canCreate()">
+          <span class="icon icon-plus" aria-hidden="true"></span> Create
+        </button>
+      </form>
+
+      <div id="entry-name-error" aria-live="polite" aria-atomic="true">
+        @if (nameFeedback) {
+          <p class="feedback name-error">{{ nameFeedback }}</p>
+        }
+      </div>
+      @if (formError()) {
+        <p class="feedback" role="alert">{{ formError() }}</p>
+      }
+      @if (renameDraft(); as draft) {
+        @let renameFeedback = renameNameError();
+        <form
+          class="rename-form"
+          aria-labelledby="rename-title"
+          (submit)="rename($event)"
+          (keydown.escape)="cancelRename()"
+        >
+          <h3 id="rename-title" class="entry-label">Rename {{ draft.entry.name }}</h3>
+          <label>
+            New name
+            <input
+              #renameInput
+              name="name"
+              [value]="draft.name"
+              (input)="changeRenameName(renameInput.value)"
+              [readOnly]="saving()"
+              [attr.aria-invalid]="renameFeedback ? 'true' : null"
+              [attr.aria-describedby]="renameFeedback ? 'rename-name-error' : null"
+              required
+            />
+          </label>
+          <div id="rename-name-error" aria-live="polite" aria-atomic="true">
+            @if (renameFeedback) {
+              <p class="feedback name-error">{{ renameFeedback }}</p>
+            }
+          </div>
+          @if (draft.error) {
+            <p class="feedback" role="alert">{{ draft.error }}</p>
+          }
+          <div class="actions">
+            <button type="button" class="button" [disabled]="saving()" (click)="cancelRename()">
+              Cancel
+            </button>
+            <button type="submit" class="button button-primary" [disabled]="!canRename()">
+              Save name
+            </button>
+          </div>
+        </form>
+      }
+      @if (deletion(); as entry) {
+        <section class="confirm" aria-labelledby="delete-title" (keydown.escape)="cancelDeletion()">
+          <h3 id="delete-title" class="entry-label">Delete {{ entry.name }}?</h3>
+          @if (entry.kind === 'folder') {
+            <p>All files and folders inside it will also be deleted.</p>
+          }
+          <div class="actions">
+            <button
+              #cancelDelete
+              class="button"
+              type="button"
+              [disabled]="saving()"
+              (click)="cancelDeletion()"
+            >
+              Cancel
+            </button>
+            <button
+              class="button button-danger"
+              type="button"
+              [disabled]="saving()"
+              (click)="delete(entry)"
+            >
+              Confirm delete
+            </button>
+          </div>
+        </section>
+      }
+
+      @if (folderPage.items.length) {
+        <ul class="entries folder-entries">
+          @for (entry of folderPage.items; track entry.id) {
+            <li>
+              <span class="entry-name">
+                @if (entry.kind === 'folder') {
+                  <span class="entry-icon entry-icon-folder"
+                    ><span class="icon icon-folder" aria-hidden="true"></span
+                  ></span>
+                  <span class="entry-text">
+                    <a class="entry-label" [routerLink]="['/folders', entry.id]">{{
+                      entry.name
+                    }}</a>
+                    <small>Folder</small>
+                  </span>
+                } @else {
+                  <span class="entry-icon"
+                    ><span class="icon icon-file-text" aria-hidden="true"></span
+                  ></span>
+                  <span class="entry-text">
+                    <span class="entry-label">{{ entry.name }}</span>
+                    <small>File</small>
+                  </span>
+                }
+              </span>
+              <div class="actions entry-actions">
+                <button
+                  #renameButton
+                  class="button entry-rename"
+                  type="button"
+                  [disabled]="saving()"
+                  (click)="requestRename(entry, renameButton)"
+                  [attr.aria-label]="'Rename ' + entry.name"
+                >
+                  Rename
+                </button>
+                <button
+                  #deleteButton
+                  class="button entry-delete"
+                  type="button"
+                  [disabled]="saving()"
+                  (click)="requestDeletion(entry, deleteButton)"
+                  [attr.aria-label]="'Delete ' + entry.name"
+                >
+                  <span class="icon icon-trash-2" aria-hidden="true"></span> Delete
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="empty-state">
+          <span class="icon icon-folder-open" aria-hidden="true"></span>
+          <p>This folder is empty.</p>
+        </div>
+      }
+
+      @if (pageError()) {
+        <p class="feedback" role="alert">{{ pageError() }}</p>
+      }
+      @if (folderPage.nextCursor) {
+        <div class="panel-footer">
+          <button
+            class="button"
+            type="button"
+            [disabled]="loadingPage() || listing().loading"
+            (click)="loadMore(folderPage)"
+          >
+            Load more entries
+          </button>
+        </div>
+      }
+    </section>
+  } @else if (listing().error) {
+    <section class="panel unavailable">
+      <p class="feedback" role="alert">{{ listing().error }}</p>
+      <div class="actions">
+        <button class="button" type="button" (click)="reload()">Retry</button>
+        <a routerLink="/folders/root">Back to root</a>
+      </div>
+    </section>
+  } @else {
+    <p class="panel unavailable" role="status">Loading folder…</p>
+  }
+
+  @for (id of [folderId()]; track id) {
+    <app-file-search [folderId]="id" [revision]="revision()" />
+  }
+</div>

@@ -1,0 +1,11 @@
+{
+  "name": "shared-domain-files",
+  "projectType": "library",
+  "sourceRoot": "libs/shared/domain/files/src",
+  "tags": ["scope:shared", "type:domain"],
+  "targets": {
+    "test": {
+      "command": "tsx --test libs/shared/domain/files/src/*.test.ts"
+    }
+  }
+}

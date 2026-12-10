@@ -1,0 +1,101 @@
+<section aria-labelledby="search-heading" class="panel search">
+  <h2 class="panel-title" id="search-heading">
+    <span class="icon icon-search" aria-hidden="true"></span> Search files
+  </h2>
+  <form class="search-form" (submit)="search($event)" (keydown.escape)="showSuggestions.set(false)">
+    <label class="filename-field"
+      >Filename
+      <input
+        #filename
+        name="filename"
+        type="search"
+        autocomplete="off"
+        [value]="text()"
+        (input)="changeText(filename.value)"
+      />
+    </label>
+    <label
+      >Search scope
+      <select #searchScope name="scope" (change)="changeScope(searchScope.value)">
+        <option value="all" [selected]="scope() === 'all'">All files</option>
+        <option value="folder" [selected]="scope() === 'folder'">This folder</option>
+      </select>
+    </label>
+    <button class="button button-primary" type="submit" [disabled]="!hasSearchText()">
+      Search
+    </button>
+  </form>
+
+  @if (suggestions(); as state) {
+    @if (state.error) {
+      <p class="feedback" role="status">{{ state.error }}</p>
+    }
+    @if (state.items.length) {
+      <ul
+        class="entries search-suggestions"
+        aria-label="Suggestions"
+        (keydown.escape)="showSuggestions.set(false)"
+      >
+        @for (hit of state.items; track hit.id) {
+          <li>
+            <button class="suggestion" type="button" (click)="select(hit)">
+              <span class="icon icon-file-text" aria-hidden="true"></span>
+              <span class="entry-text"
+                ><strong class="entry-label">{{ hit.name }}</strong
+                ><small class="entry-label">{{ hit.parentPath }}</small></span
+              >
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  @if (selected(); as hit) {
+    <div class="selected-hit">
+      <span class="entry-text"
+        ><strong class="entry-label">{{ hit.name }}</strong
+        ><small class="entry-label">{{ hit.parentPath }}</small></span
+      >
+      <a class="open-folder" [routerLink]="['/folders', hit.parentId]"
+        >Open folder <span class="icon icon-arrow-up-right" aria-hidden="true"></span
+      ></a>
+    </div>
+  }
+
+  @if (exactState()?.loading) {
+    <p class="search-status" role="status">Searching…</p>
+  }
+  @if (exactState()?.error; as error) {
+    <p class="feedback" role="alert">{{ error }}</p>
+  }
+  @if (results(); as page) {
+    @if (page.items.length) {
+      <ul class="entries search-results" aria-label="Search results">
+        @for (hit of page.items; track hit.id) {
+          <li>
+            <span class="entry-text"
+              ><strong class="entry-label">{{ hit.name }}</strong
+              ><small class="entry-label">{{ hit.parentPath }}</small></span
+            >
+            <a class="open-folder" [routerLink]="['/folders', hit.parentId]"
+              >Open folder <span class="icon icon-arrow-up-right" aria-hidden="true"></span
+            ></a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="search-status" role="status">No matching files.</p>
+    }
+    @if (pageError()) {
+      <p class="feedback" role="alert">{{ pageError() }}</p>
+    }
+    @if (page.nextCursor) {
+      <div class="panel-footer">
+        <button class="button" type="button" [disabled]="loadingPage()" (click)="loadMore(page)">
+          Load more results
+        </button>
+      </div>
+    }
+  }
+</section>

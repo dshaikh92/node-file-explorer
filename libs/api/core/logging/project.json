@@ -1,0 +1,6 @@
+{
+  "name": "api-core-logging",
+  "projectType": "library",
+  "sourceRoot": "libs/api/core/logging/src",
+  "tags": ["scope:api", "type:core", "type:logging"]
+}

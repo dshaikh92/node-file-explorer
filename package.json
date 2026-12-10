@@ -1,0 +1,67 @@
+{
+  "name": "node-file-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^26.0.0"
+  },
+  "scripts": {
+    "dev": "nx run-many -t serve -p web api",
+    "build": "nx run-many -t build -p web api",
+    "build:debug": "nx run-many -t build-debug -p web api",
+    "debug": "node --env-file-if-exists=.env --enable-source-maps --inspect=127.0.0.1:9229 dist/apps/api-debug/server.js dist/apps/web-debug/browser",
+    "start": "node --env-file-if-exists=.env dist/apps/api/server.js dist/apps/web/browser",
+    "start:api": "node --env-file-if-exists=.env dist/apps/api/server.js",
+    "typecheck": "nx run-many -t typecheck -p web api web-e2e",
+    "test": "npm run lint:check && npm run typecheck && npm run test:unit && nx run api:integration && nx run web-e2e:e2e",
+    "test:unit": "nx run-many -t test -p shared-domain-files api-core-http",
+    "lint": "nx run node-file-explorer:lint --fix && prettier --write .",
+    "lint:check": "nx run node-file-explorer:lint && prettier --check ."
+  },
+  "nx": {
+    "targets": {
+      "lint": {
+        "command": "eslint . --max-warnings=0"
+      }
+    }
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  },
+  "overrides": {
+    "minimatch@11.0.6 - 11.0.9": "11.0.10"
+  },
+  "devDependencies": {
+    "@angular-eslint/eslint-plugin-template": "22.8.0",
+    "@angular-eslint/template-parser": "22.8.0",
+    "@angular/build": "22.3.0",
+    "@angular/common": "22.3.2",
+    "@angular/compiler": "22.3.2",
+    "@angular/compiler-cli": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/router": "22.3.2",
+    "@eslint/js": "10.0.1",
+    "@fontsource-variable/inter": "5.3.1",
+    "@nx/angular": "24.1.1",
+    "@nx/devkit": "24.1.1",
+    "@nx/eslint-plugin": "24.1.1",
+    "@playwright/test": "1.65.2",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "esbuild": "0.28.1",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.2.0",
+    "jiti": "2.7.0",
+    "lucide-static": "1.89.0",
+    "nx": "24.1.1",
+    "prettier": "3.10.2",
+    "rxjs": "7.8.2",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

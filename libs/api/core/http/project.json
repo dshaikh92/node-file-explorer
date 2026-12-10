@@ -1,0 +1,11 @@
+{
+  "name": "api-core-http",
+  "projectType": "library",
+  "sourceRoot": "libs/api/core/http/src",
+  "tags": ["scope:api", "type:core"],
+  "targets": {
+    "test": {
+      "command": "tsx --tsconfig tsconfig.base.json --test libs/api/core/http/src/*.test.ts"
+    }
+  }
+}

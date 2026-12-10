@@ -1,0 +1,33 @@
+# Dependencies and npm logs
+node_modules/
+npm-debug.log*
+
+# Build output and caches
+/dist/
+/out-tsc/
+/tmp/
+/.nx/
+/.angular/
+*.tsbuildinfo
+/.eslintcache
+
+# Test output
+/coverage/
+/playwright-report/
+/test-results/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local editor and OS files
+/.idea/
+/.history/
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+!/.vscode/extensions.json
+.DS_Store
+Thumbs.db

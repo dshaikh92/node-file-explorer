@@ -1,0 +1,6 @@
+{
+  "name": "web-features-search",
+  "projectType": "library",
+  "sourceRoot": "libs/web/features/search/src",
+  "tags": ["scope:web", "type:feature"]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "api",
+  "projectType": "application",
+  "sourceRoot": "apps/api/src",
+  "tags": ["scope:api", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/apps/api"],
+      "options": {
+        "command": "esbuild apps/api/src/server.ts --tsconfig=apps/api/tsconfig.app.json --bundle --platform=node --format=esm --packages=external --outfile=dist/apps/api/server.js"
+      },
+      "dependsOn": ["typecheck"]
+    },
+    "build-debug": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/apps/api-debug"],
+      "options": {
+        "command": "esbuild apps/api/src/server.ts --tsconfig=apps/api/tsconfig.app.json --bundle --platform=node --format=esm --packages=external --outfile=dist/apps/api-debug/server.js --sourcemap"
+      },
+      "dependsOn": ["typecheck"]
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "command": "tsx watch --tsconfig apps/api/tsconfig.app.json --env-file-if-exists=.env apps/api/src/server.ts"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/api/tsconfig.test.json"
+      }
+    },
+    "migrate": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "tsx --tsconfig apps/api/tsconfig.app.json --env-file-if-exists=.env apps/api/src/migrate.ts"
+      }
+    },
+    "integration": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "tsx --tsconfig apps/api/tsconfig.test.json --env-file-if-exists=.env --test apps/api/test/*.test.ts"
+      }
+    }
+  }
+}
